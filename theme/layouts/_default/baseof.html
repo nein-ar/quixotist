@@ -11,21 +11,21 @@
     <link rel="icon" href="{{ $favICO | absURL }}" sizes="any">
     <link rel="icon" href="{{ $favPNG | absURL }}" type="image/png">
 
-    <link href="{{ "css/quixotist.css" | absURL }}" rel="stylesheet">
-    <link href="{{ "css/SerenityOS-Emoji.css" | absURL }}" rel="stylesheet">
-    {{ if .Page.Uses "math" }}<script id="MathJax-script" async src="{{ "js/tex-mml-chtml.js" | absURL }}"></script>{{ end }}
+    <link href="{{ versioned "css/quixotist.css" }}" rel="stylesheet">
+    <link href="{{ versioned "css/SerenityOS-Emoji.css" }}" rel="stylesheet">
+    {{ if .Page.Uses "math" }}<script id="MathJax-script" async src="{{ versioned "js/tex-mml-chtml.js" }}"></script>{{ end }}
     {{ if .Page.Uses "mermaid" }}
-        <link rel="stylesheet" href="{{ "css/mermaid.css" | absURL }}">
-        <script src="{{ "js/mermaid.min.js" | absURL }}"></script>
+        <link rel="stylesheet" href="{{ versioned "css/mermaid.css" }}">
+        <script src="{{ versioned "js/mermaid.min.js" }}"></script>
         <!-- mermaid 13 changed its default look, this is the one the sites had -->
         <script>mermaid.initialize({ theme: 'redux', look: 'neo' });</script>
     {{ end }}
-    {{ if .Page.Uses "chart" }}<script src="{{ "js/chart.min.js" | absURL }}"></script>{{ end }}
+    {{ if .Page.Uses "chart" }}<script src="{{ versioned "js/chart.min.js" }}"></script>{{ end }}
     {{ if .Page.Uses "d3js" }}
-        <script src="{{ "js/d3.min.js" | absURL }}"></script>
-        <script src="{{ "js/topojson.min.js" | absURL }}"></script>
+        <script src="{{ versioned "js/d3.min.js" }}"></script>
+        <script src="{{ versioned "js/topojson.min.js" }}"></script>
     {{ end }}
-    <script src="{{ "js/preview.js" | absURL }}"></script>
+    <script src="{{ versioned "js/preview.js" }}"></script>
     {{ partial "head.html" . }}
 </head>
 <body class="{{ if .Page.IsHome }}page-home{{ else if .Page.IsPage }}page-single{{ else }}page-list{{ end }} {{ if .Params.cover }}has-cover{{ end }}">
