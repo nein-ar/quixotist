@@ -1,0 +1,10 @@
+<nav class="top-bar">
+	<a class="bar-mark" href="/"><img src="/assets/logo.png" alt="" width="20" height="20"> {{ .Site.Config.Title }}</a>
+	{{- range .Site.Config.Params.nav }}
+	<a href="{{ .url }}">{{ .name }}</a>
+	{{- end }}
+	{{ partial "bar-end.html" . }}
+	<span class="bar-gap"></span>
+	{{- partial "network.html" . }}
+	<button type="button" id="theme-button" title="next theme (c)" hidden></button>
+</nav>
