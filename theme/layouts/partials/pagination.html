@@ -1,0 +1,22 @@
+{{ if gt .Total 1 }}
+{{ $n := .Number }}
+{{ $total := .Total }}
+<!-- five numbers around the one shown -->
+{{ $start := 1 }}{{ if gt (sub $n 2) 1 }}{{ $start = sub $n 2 }}{{ end }}
+{{ $end := $total }}{{ if lt (add $start 4) $total }}{{ $end = add $start 4 }}{{ end }}
+{{ if lt (sub $end $start) 4 }}{{ $start = 1 }}{{ if gt (sub $end 4) 1 }}{{ $start = sub $end 4 }}{{ end }}{{ end }}
+{{ $first := "" }}{{ if .Prev }}{{ $first = index .Links 0 }}{{ end }}
+{{ $last := "" }}{{ if .Next }}{{ $last = index .Links (sub $total 1) }}{{ end }}
+<ul class="pagination pagination-default">
+  {{ partial "pager-step.html" (dict "url" $first "label" "First" "sign" "««") }}
+  {{ partial "pager-step.html" (dict "url" .Prev "label" "Previous" "sign" "«") }}
+  {{ range $i, $url := .Links }}
+    {{ $p := add $i 1 }}
+    {{ if and (ge $p $start) (le $p $end) }}
+      <li class="page-item{{ if eq $p $n }} active{{ end }}"><a {{ if eq $p $n }}aria-current="page"{{ else }}href="{{ $url }}"{{ end }} aria-label="Page {{ $p }}" class="page-link" role="button">{{ $p }}</a></li>
+    {{ end }}
+  {{ end }}
+  {{ partial "pager-step.html" (dict "url" .Next "label" "Next" "sign" "»") }}
+  {{ partial "pager-step.html" (dict "url" $last "label" "Last" "sign" "»»") }}
+</ul>
+{{ end }}

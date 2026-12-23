@@ -1,0 +1,20 @@
+{{/* a list of pages */}}
+<div class="accent-bar no-print"></div>
+<div class="listing">
+  <h3>
+    DIRECTORY LISTING
+  </h3>
+  <div class="entries">
+    {{ range . }}
+    <div class="entry">
+      <a href="{{ .RelURL }}">
+        {{ if .IsSection }}/{{ .Title | default .Base }}{{ else }}{{ .Title | default .Base }}{{ end }}
+      </a>
+      <div class="entry-meta">
+        <span class="entry-date">{{ if .Date.IsZero }}-----{{ else }}{{ .Date.Format "2006-01-02" }}{{ end }}</span>
+        <span class="subdomain-tag">{{ if .IsSection }}DIR{{ else }}FILE{{ end }}</span>
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</div>

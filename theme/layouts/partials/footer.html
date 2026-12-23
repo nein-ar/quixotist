@@ -1,0 +1,12 @@
+<footer class="foot no-print">
+    {{ with .Site.Config.Params.marquee }}{{ with .text }}
+        <div class="marquee no-print">
+            <div class="marquee-content">
+                {{ . }} {{ . }}
+            </div>
+        </div>
+    {{ end }}{{ end }}
+    <div class="copyright no-print">
+        {{ .Site.Config.Params.copyright | default "All rights reserved to the individual." }}
+    </div>
+</footer>

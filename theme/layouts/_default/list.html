@@ -1,0 +1,49 @@
+{{ define "main" }}
+<div class="print-main-container">
+    <header class="masthead print-header">
+        {{ partial "header_content.html" . }}
+    </header>
+
+    <div class="columns">
+        <div class="side no-print">
+            {{ partial "columns.html" (dict "site" .Site "side" "left") }}
+        </div>
+
+        <div class="main print-full-width">
+            <div class="bunker-window print-no-border" id="cat-v">
+                <div class="window-title no-print">
+                    <span>{{ .Title | upper }}</span>
+                    <span>{{ .Params.status | default "100% HEALTH" }}</span>
+                </div>
+
+                {{ if .Content }}
+                    <div class="intro">{{ .Content }}</div>
+                {{ end }}
+
+                {{ if .Params.previews }}
+                    {{ if and (not .Page.RegularPages) .Page.Sections }}
+                        {{ errorf "section %s has previews but holds only sections, previews are of articles" .Page.RelPath }}
+                    {{ end }}
+
+                    {{ if .Paginator.Pages }}
+                        <div class="previews">
+                            {{ range .Paginator.Pages }}{{ partial "post-preview.html" . }}{{ end }}
+                        </div>
+                        {{ partial "pagination.html" .Paginator }}
+                    {{ end }}
+
+                    {{ with .Page.Sections }}{{ partial "directory-listing.html" . }}{{ end }}
+                {{ else }}
+                    {{ partial "directory-listing.html" .Pages }}
+                {{ end }}
+            </div>
+        </div>
+
+        <div class="side no-print">
+            {{ partial "columns.html" (dict "site" .Site "side" "right") }}
+        </div>
+    </div>
+</div>
+
+{{ partial "footer.html" . }}
+{{ end }}

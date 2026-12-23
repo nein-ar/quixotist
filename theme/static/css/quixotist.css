@@ -1,0 +1,742 @@
+/* QUIXOTIST SYSTEM STYLES */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap');
+
+/* --- reset: browsers disagree on these, and the theme is drawn from zero --- */
+*, ::before, ::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: #e5e7eb;
+}
+
+html {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+}
+
+body { margin: 0; line-height: inherit; }
+blockquote, dl, dd, h1, h2, h3, h4, h5, h6, hr, figure, p, pre { margin: 0; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+ol, ul, menu { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+code, kbd, samp, pre { font-family: var(--mono-system); font-size: 1em; }
+small { font-size: 80%; }
+hr { height: 0; color: inherit; border-top-width: 1px; }
+table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+button, input, select, textarea { font: inherit; color: inherit; margin: 0; padding: 0; }
+button { background: transparent; }
+img, svg, video, canvas, iframe, embed, object { display: block; vertical-align: middle; }
+img, video { max-width: 100%; height: auto; }
+[hidden] { display: none; }
+
+/* the footer and any bare navigation stay off the screen */
+header nav, body > nav, footer.no-print { display: none !important; }
+
+:root {
+    --mono-system: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --serif-system: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    --bg-color: #f4f4f6;
+    --border-color: #222;
+    --accent-color: #ffcc00; /* Primary Accent */
+    --text-main: #2b2b2b;
+    --window-bg: #ffffff;
+    --shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image:
+        linear-gradient(45deg, #e5e7eb 25%, transparent 25%),
+        linear-gradient(-45deg, #e5e7eb 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e5e7eb 75%),
+        linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    font-family: 'JetBrains Mono', 'Noto Sans JP', monospace;
+    image-rendering: pixelated;
+    cursor: url('/img/plan9/arrow.png'), auto;
+    cursor: image-set(url('/img/plan9/arrow.png') 1.6x), auto;
+}
+
+a, button, .btn-88x31, .nav-link {
+    cursor: url('/img/plan9/arrow.png'), pointer;
+    cursor: image-set(url('/img/plan9/arrow.png') 1.6x), pointer;
+}
+
+input, textarea, .code-block, pre {
+    cursor: url('/img/plan9/text.png'), text;
+    cursor: image-set(url('/img/plan9/text.png') 1.6x), text;
+}
+
+.cursor-wait, body.wait, .wait {
+    cursor: url('/img/plan9/left_ptr_watch01.png'), wait;
+    cursor: image-set(url('/img/plan9/left_ptr_watch01.png') 1.6x), wait;
+}
+
+.cursor-move, .draggable, .move {
+    cursor: url('/img/plan9/box.png'), move;
+    cursor: image-set(url('/img/plan9/box.png') 1.6x), move;
+}
+
+.cursor-crosshair, .crosshair {
+    cursor: url('/img/plan9/cross.png'), crosshair;
+    cursor: image-set(url('/img/plan9/cross.png') 1.6x), crosshair;
+}
+
+.cursor-help, .help {
+    cursor: url('/img/plan9/query.png'), help;
+    cursor: image-set(url('/img/plan9/query.png') 1.6x), help;
+}
+
+.cursor-not-allowed, .disabled, :disabled {
+    cursor: url('/img/plan9/deadmouse.png'), not-allowed;
+    cursor: image-set(url('/img/plan9/deadmouse.png') 1.6x), not-allowed;
+}
+
+.bunker-window {
+    background: var(--window-bg);
+    border: 2px solid var(--border-color);
+    box-shadow: var(--shadow);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.window-title {
+    background: var(--border-color);
+    color: white;
+    padding: 2px 8px;
+    margin: -1rem -1rem 1rem -1rem;
+    font-size: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accent-bar {
+    height: 4px;
+    background: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+/* 88x31 Button Styles */
+.btn-88x31 {
+    width: 88px;
+    height: 31px;
+    border: 1px solid #000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    text-transform: uppercase;
+    background: #eee;
+    margin: 2px;
+    cursor: pointer;
+    overflow: hidden;
+    color: inherit; /* Ensure link color inheritance */
+    text-decoration: none !important; /* No underline on buttons */
+}
+
+.btn-88x31:hover {
+    opacity: 0.8;
+}
+
+.marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    background: #000;
+    color: #fff;
+    padding: 4px 0;
+    font-size: 12px;
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+.nav-link {
+    display: block;
+    padding: 4px 0;
+    border-bottom: 1px dashed #ccc;
+    transition: all 0.2s;
+    color: inherit;
+    text-decoration: none;
+}
+
+.nav-link:hover {
+    background: var(--accent-color);
+    padding-left: 8px;
+    text-decoration: none;
+}
+
+.post {
+    border-left: 3px solid var(--border-color);
+    padding-left: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.post:last-child {
+    margin-bottom: 0;
+}
+
+/* WERX COMPATIBILITY FOR CODE BLOCKS */
+.code-block, pre {
+    background: #f8f8f8;
+    border: 1px solid #ddd;
+    padding: 1rem;
+    font-size: 12px;
+    overflow-x: auto;
+    margin: 1rem 0;
+    position: relative;
+}
+
+/* a bare block sits flush, only a framed one is set off */
+pre {
+    margin: 0;
+    font-size: 1em;
+}
+
+.subdomain-tag {
+    background: #eee;
+    padding: 2px 6px;
+    border: 1px solid #000;
+    font-size: 10px;
+    margin-right: 4px;
+}
+
+/* Scanline effect */
+.scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 9999;
+    background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(255,255,255,0.1) 50%, rgba(0,0,0,0) 100%);
+    opacity: 0.1;
+    position: fixed;
+    pointer-events: none;
+    animation: scanline 6s linear infinite;
+}
+
+@keyframes scanline {
+    0% { top: -100px; }
+    100% { top: 100%; }
+}
+
+h3.section-header {
+    font-size: 14px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--accent-color);
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+/* Content Typography Overrides */
+article h1 { font-size: 2rem; font-weight: bold; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: -1px; }
+article h2 { font-size: 1.5rem; font-weight: bold; margin-top: 1.5rem; margin-bottom: 0.5rem; border-left: 4px solid var(--accent-color); padding-left: 10px; }
+article p { margin-bottom: 1em; line-height: 1.6; font-size: 0.9rem; }
+article ul { list-style: square; padding-left: 1.2rem; font-size: 0.9rem; }
+article a { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--accent-color); }
+article a:hover { background-color: var(--accent-color); color: black; }
+
+/* one even gap between the blocks of a post. djot keeps a heading and what
+   follows it in a section, so the rule reaches into those too
+*/
+.post .post-body > * ~ *,
+.post .post-body section > * ~ * {
+    margin-top: 1rem;
+    margin-bottom: 0;
+}
+
+/* a heading that opens a later section is spaced as any other block, and
+   only the one that opens the post keeps the margin of its level
+*/
+.post .post-body > * ~ section > :first-child,
+.post .post-body section section > :first-child {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* --- DOCUMENT / ACADEMIC HELPERS --- */
+
+/* Text Alignment & Typography */
+.doc-justify { text-align: justify; hyphens: auto; }
+.doc-center { text-align: center; }
+.doc-ragged-right { text-align: left; }
+
+.font-serif { font-family: var(--serif-system); }
+.font-mono { font-family: var(--mono-system); }
+
+/* Abstract Block (In-Content) */
+.doc-abstract {
+    margin: 2rem auto;
+    padding: 0 2rem;
+    font-size: 0.9em;
+    font-family: 'Times New Roman', Times, serif;
+}
+.doc-abstract strong {
+    display: block;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 0.8em;
+    margin-bottom: 0.5em;
+    letter-spacing: 0.1em;
+}
+
+/* Two Column Layout */
+.doc-columns-2 {
+    column-count: 2;
+    column-gap: 2rem;
+}
+.doc-columns-2 p {
+    margin-bottom: 1em; /* Ensure spacing in columns */
+}
+
+/* Figures & Captions */
+.figure-env {
+    margin: 2rem 0;
+    text-align: center;
+    page-break-inside: avoid;
+}
+.figure-caption {
+    margin-top: 0.5rem;
+    font-size: 0.85em;
+    color: #444;
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+}
+.figure-caption strong {
+    font-style: normal;
+    font-weight: bold;
+    margin-right: 0.5em;
+}
+
+/* Dropcap */
+.dropcap::first-letter {
+    float: left;
+    font-size: 3.5em;
+    line-height: 0.8;
+    padding-top: 4px;
+    padding-right: 8px;
+    padding-left: 3px;
+    font-weight: bold;
+}
+
+/* --- TABLE OF CONTENTS STYLES --- */
+.toc-container nav ul {
+    list-style: none;
+    padding-left: 1rem;
+}
+
+.toc-container nav > ul {
+    padding-left: 0;
+}
+
+.toc-container nav li a {
+    text-decoration: none;
+    display: block;
+    padding: 2px 0;
+    color: inherit;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+}
+
+.toc-container nav li a:hover {
+    opacity: 1;
+    color: black;
+    background-color: var(--accent-color);
+}
+
+/* Highlighting Logic: Only highlight leaf nodes that are the last of their kind in a sequence */
+/* In CSS terms: an LI that has no UL child AND no subsequent LI sibling */
+.toc-container nav li:not(:has(ul)):not(:has(+ li)) > a {
+    opacity: 1;
+    font-weight: bold;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--accent-color);
+    text-underline-offset: 3px;
+}
+
+/* --- PREVIEW / POPUP STYLES --- */
+.prev-link-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.prev-popup {
+    position: absolute !important;
+    z-index: 9999 !important;
+    display: none !important;
+    width: 320px !important;
+    max-width: 90vw !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none;
+    left: 0;
+    top: 100%;
+}
+
+.prev-link-wrapper:hover .prev-popup {
+    display: block !important;
+    pointer-events: auto !important;
+}
+
+.prev-content img {
+    image-rendering: pixelated;
+}
+
+.prev-iframe {
+    background: white;
+}
+
+.prev-text {
+    word-break: break-word;
+}
+
+/* ===================================================================== */
+/* page layout                                                           */
+/* ===================================================================== */
+body { padding: 1rem; }
+.frame { max-width: 72rem; margin: 0 auto; }
+
+/* --- masthead --- */
+.masthead { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; margin-bottom: 2rem; }
+.bunker-window.avatar-box { padding: 0.5rem; margin-bottom: 0; }
+.avatar { width: 8rem; height: 8rem; border: 2px solid #000; image-rendering: pixelated; }
+.masthead-text { text-align: center; }
+.site-title { font-size: 2.25rem; line-height: 2.5rem; font-weight: bold; letter-spacing: -0.05em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.subtitle { display: inline-block; font-size: 0.875rem; line-height: 1.25rem; background: #000; color: #fff; padding: 0.25rem 0.5rem; }
+.tags { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+.tags span { font-size: 0.75rem; line-height: 1rem; border: 1px solid #000; padding: 0 0.5rem; }
+.tags .highlight { font-weight: bold; background: #ffcc00; color: #000; }
+
+/* --- columns --- */
+.columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+
+/* --- widgets --- */
+.flag { display: flex; flex-direction: column; gap: 0.25rem; opacity: 0.5; margin-bottom: 1.5rem; }
+.flag div { height: 0.5rem; }
+.flag .middle { display: flex; justify-content: center; align-items: center; }
+.flag span { font-size: 6px; }
+.status { font-size: 0.75rem; line-height: 1rem; }
+.status > * ~ * { margin-top: 0.5rem; }
+.status .quote-bar { margin: 0.5rem 0 0; }
+.status .quote { font-style: italic; font-size: 10px; }
+.bunker-window.hero { text-align: center; }
+.hero .icon { font-size: 2.25rem; line-height: 2.5rem; }
+.hero .caption { font-size: 10px; margin-top: 0.5rem; font-weight: bold; text-transform: uppercase; }
+.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
+.links { font-size: 10px; }
+.links > * ~ * { margin-top: 0.5rem; }
+.links a { text-decoration: underline; }
+
+/* the colours a button may take */
+.btn-88x31.accent { background: #ffcc00; color: #000; font-weight: bold; }
+.btn-88x31.grey { background: #e5e7eb; }
+.btn-88x31.purple { background: #f3e8ff; }
+.btn-88x31.red { background: #fee2e2; }
+.btn-88x31.black { background: #000; color: #fff; }
+.btn-88x31.green { background: #dcfce7; }
+.btn-88x31.slate { background: #1f2937; color: #fff; }
+.btn-88x31.cream { background: #fefce8; }
+.btn-88x31.blue { background: #dbeafe; }
+.btn-88x31.dashed { border-style: dashed; }
+
+/* --- home --- */
+.box { padding: 1rem; }
+.heading-bar { border-left: 4px solid #ffcc00; padding-left: 1rem; margin-bottom: 1rem; }
+.heading-bar h1 { font-size: 1.5rem; line-height: 2rem; font-weight: bold; font-family: var(--mono-system); text-transform: uppercase; }
+.dateline { font-size: 10px; color: #6b7280; font-family: var(--mono-system); margin-bottom: 1.5rem; text-transform: uppercase; }
+.prose { font-family: var(--mono-system); font-size: 0.875rem; line-height: 1.25rem; }
+
+/* --- lists --- */
+.intro { padding: 1rem; font-size: 0.875rem; line-height: 1.25rem; }
+.previews { padding: 1rem; }
+.previews > * ~ * { margin-top: 2rem; }
+.preview-title { font-size: 1.25rem; line-height: 1.75rem; font-weight: bold; margin-bottom: 0.25rem; }
+article .preview-title { font-size: 1.25rem; line-height: 1.75rem; margin-bottom: 0.25rem; }
+article .preview-date { font-size: 10px; opacity: 0.5; margin-bottom: 0.5rem; }
+article .preview-text { font-size: 0.875rem; line-height: 1.25rem; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.read-more { display: inline-block; font-size: 0.75rem; line-height: 1rem; text-transform: uppercase; font-weight: bold; margin-top: 0.5rem; border-bottom: 2px solid #000; }
+.listing { margin-top: 1rem; padding: 1rem; }
+.listing h3 { display: inline-block; font-weight: bold; margin-bottom: 1rem; text-transform: uppercase; font-size: 0.75rem; line-height: 1rem; letter-spacing: 0.1em; background: #f3f4f6; padding: 0.25rem; }
+.entries { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.entry { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f3f4f6; padding: 0.25rem 0.5rem; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+.entry:hover { background: #fefce8; }
+.entry > a { font-size: 0.875rem; line-height: 1.25rem; font-weight: bold; }
+.entry-meta { display: flex; align-items: center; gap: 0.5rem; }
+.entry-date { font-size: 10px; opacity: 0.5; font-family: var(--mono-system); }
+
+/* --- a post --- */
+article .post-title { font-size: 1.5rem; line-height: 1.25; font-weight: bold; margin-bottom: 0.25rem; }
+.byline { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+.byline .date { font-size: 10px; opacity: 0.5; }
+.byline .tag { font-size: 9px; background: #000; color: #fff; padding: 0 0.25rem; text-transform: uppercase; }
+.post-body { font-size: 0.875rem; line-height: 1.625; }
+.toc-container { background: #f3f4f6; padding: 0.5rem; border: 1px solid #000; margin-bottom: 1rem; font-size: 0.75rem; line-height: 1rem; }
+.post-body .toc-container > p { font-weight: bold; border-bottom: 1px solid #000; margin-bottom: 0.5rem; }
+.cover-divider.accent-bar { margin-top: 2rem; }
+.chart { margin: 2rem auto; }
+
+/* --- what a page may ask for --- */
+.post blockquote.note, blockquote.note { background: #f3f4f6; padding: 0.75rem; font-size: 0.75rem; line-height: 1rem; font-style: italic; border-left: 2px solid #facc15; }
+blockquote.quote { background: #f3f4f6; padding: 1rem; font-size: 0.75rem; line-height: 1rem; font-style: italic; border-left: 4px solid #000; margin-top: 1.5rem; }
+.on-cover { margin: 2rem 0; }
+.bunker-window.stamp { display: inline-block; padding: 1rem; }
+.shout { font-size: 1.25rem; line-height: 1.75rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; }
+.stage { width: 100%; display: flex; justify-content: center; background: #000; padding: 2rem 0; }
+.reference { padding: 1rem; border-top: 2px solid #000; background: #f9fafb; font-size: 10px; font-family: var(--mono-system); }
+.colophon { opacity: 0.3; font-size: 8px; text-transform: uppercase; font-family: var(--mono-system); margin-top: 4rem; }
+
+/* --- link previews --- */
+.prev-term { cursor: help; border-bottom: 1px dotted rgba(0, 0, 0, 0.3); transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+.prev-term:hover { border-color: #000; }
+.bunker-window.prev-popup { padding: 0; margin-bottom: 0 !important; }
+.prev-content { padding: 0.5rem; }
+
+/* --- terms --- */
+.bunker-window.terms { min-height: 400px; }
+.terms h2 { font-size: 1.25rem; line-height: 1.75rem; font-weight: bold; margin-bottom: 1rem; }
+.terms li ~ li { margin-top: 0.5rem; }
+.terms a { text-decoration: underline; transition: color 150ms, background-color 150ms; }
+.terms a:hover { background: #000; color: #fff; }
+.terms .count { font-size: 0.75rem; line-height: 1rem; opacity: 0.5; }
+
+/* --- cover --- */
+.cover-top { position: relative; }
+.doc-id { position: absolute; top: 0; right: 0; background: #000; color: #fff; padding: 0.25rem 1rem; font-size: 10px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; }
+.sleek h1 { font-weight: bold; text-transform: uppercase; letter-spacing: -0.05em; font-size: 1.875rem; line-height: 2.25rem; margin-bottom: 0.5rem; }
+.sleek .rule { height: 0.5rem; background: #ffcc00; width: 6rem; margin-bottom: 2rem; }
+.sleek .cover-subtitle { font-family: var(--mono-system); margin-bottom: 1.5rem; font-size: 1.125rem; line-height: 1.75rem; }
+.sleek .abstract { margin-bottom: 2rem; padding: 1.5rem; background: #f9fafb; border-left: 4px solid #9ca3af; font-size: 0.875rem; line-height: 1.25rem; font-family: var(--mono-system); }
+.abstract strong { display: block; text-transform: uppercase; font-size: 0.75rem; line-height: 1rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+.abstract p { line-height: 1.625; text-align: justify; }
+.sleek .cover-metadata { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; font-size: 0.875rem; line-height: 1.25rem; font-family: var(--mono-system); padding-top: 2rem; border-top: 2px solid #000; }
+.cover-metadata .field { font-size: 10px; text-transform: uppercase; color: #6b7280; margin-bottom: 0.25rem; }
+.cover-metadata .value { font-weight: bold; }
+.academic .cover-top { text-align: center; }
+.academic h1 { font-family: var(--serif-system); font-weight: bold; font-size: 2.25rem; line-height: 2.5rem; margin-bottom: 1.5rem; }
+.academic .abstract { text-align: left; max-width: 42rem; margin: 3rem auto; padding: 2rem; background: #f9fafb; border: 1px solid #e5e7eb; }
+.academic .abstract strong { text-align: center; }
+.academic .abstract p { font-size: 0.875rem; font-family: var(--serif-system); }
+.academic .cover-metadata { display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px solid #000; padding-top: 2rem; font-family: var(--serif-system); }
+.academic .name { font-weight: bold; font-size: 1.125rem; line-height: 1.75rem; }
+.academic .affiliation { font-size: 0.875rem; line-height: 1.25rem; font-style: italic; color: #4b5563; }
+.academic .stamped { text-align: right; font-size: 0.875rem; line-height: 1.25rem; }
+.academic .stamped .edition { text-transform: uppercase; font-size: 10px; opacity: 0.5; }
+
+/* --- footer --- */
+.foot { margin-top: 2rem; }
+.foot .marquee { border: 2px solid #000; }
+.copyright { font-size: 8px; margin-top: 0.5rem; text-align: center; text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* --- a path that is not there --- */
+.bunker-window.gone { min-height: 400px; border: 2px solid #dc2626; }
+.gone .window-title { background: #dc2626; color: #fff; font-weight: bold; }
+.gone-body { padding: 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; }
+.gone-body > * ~ * { margin-top: 2rem; }
+.gone-body h1 { font-size: 6rem; line-height: 1; font-family: var(--mono-system); font-weight: bold; letter-spacing: -0.05em; color: #dc2626; opacity: 0.8; }
+.gone-body .what { font-size: 0.75rem; line-height: 1rem; text-transform: uppercase; letter-spacing: 0.5em; font-weight: bold; margin-top: 0.5rem; }
+.terminal { width: 100%; max-width: 32rem; background: #000; color: #22c55e; font-family: var(--mono-system); font-size: 0.75rem; line-height: 1rem; padding: 1rem; text-align: left; border-top: 4px solid #dc2626; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); word-break: break-all; }
+.terminal .prompt-user { color: #fff; }
+.terminal .log { color: #6b7280; margin-top: 0.5rem; }
+.terminal .log > * ~ * { margin-top: 0.25rem; }
+.terminal .fail { color: #ef4444; font-weight: bold; }
+.terminal .dump { color: #6b7280; margin-top: 1rem; }
+.terminal .cursor { margin-top: 0.5rem; animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+@keyframes pulse { 50% { opacity: 0.5; } }
+.gone-links { display: flex; gap: 1rem; }
+.gone-links .btn-88x31 { display: flex; background: #e5e7eb; border: 2px solid #000; font-weight: bold; font-size: 0.75rem; line-height: 1rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.5rem 1.5rem; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+.gone-links .home:hover { background: #000; color: #fff; }
+.gone-links .back:hover { background: #dc2626; color: #fff; }
+
+/* --- wide screens --- */
+@media (min-width: 768px) {
+    body { padding: 2rem; }
+    .masthead { flex-direction: row; }
+    .avatar { width: 10rem; height: 10rem; }
+    .masthead-text { text-align: left; }
+    .site-title { font-size: 3.75rem; line-height: 1; }
+    .tags { justify-content: flex-start; }
+    .columns { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .columns > .side { grid-column: span 3 / span 3; }
+    .columns > .main { grid-column: span 6 / span 6; }
+}
+
+/* --- print --- */
+@media print {
+    /* Global Reset */
+    body {
+        background: white !important;
+        color: black !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background-image: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Hide non-essential UI elements */
+    .scanline,
+    .btn-88x31,
+    .marquee,
+    .accent-bar.no-print,
+    .no-print,
+    footer.no-print,
+    body > nav {
+        display: none !important;
+    }
+
+    /* --- PAGE ISOLATION LOGIC --- */
+    @page cover {
+        margin: 1cm;
+    }
+
+    @page document {
+        margin: 1.5cm;
+    }
+
+    .print-main-container {
+        page: document;
+    }
+
+    .print-cover-container {
+        page: cover;
+        display: block !important;
+        break-after: page !important;
+        page-break-after: always !important;
+        position: relative;
+    }
+
+    /* THE BORDER FIX: Encompass the entire cover content */
+    .cover-bunker-wrapper {
+        border: 4px solid black !important;
+        height: auto !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 2cm !important;
+        background: white !important;
+        position: relative !important;
+    }
+
+    /* Metadata at Bottom INSIDE the border */
+    .cover-metadata {
+        margin-top: auto !important; /* Push to bottom of flex container */
+        padding-top: 2rem !important;
+        border-top: 2px solid black !important;
+    }
+
+    /* THE SPECIAL TAG: Custom content migrates to middle of cover */
+    .on-cover {
+        display: block !important;
+        margin: 2cm 0 !important;
+    }
+
+    /* Header in Print: Compact and Fixed Size */
+    .print-header {
+        margin-top: 1cm !important;
+        margin-bottom: 2rem !important;
+        padding-bottom: 0.5rem !important;
+        border-bottom: 2px solid black !important;
+        flex-direction: row !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        gap: 1.5rem !important;
+        display: flex !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+    }
+
+    .print-header .bunker-window {
+        padding: 2px !important;
+        border: 2px solid black !important;
+        box-shadow: 2px 2px 0px 0px black !important;
+        margin: 0 !important;
+        width: 80px !important;
+        height: 80px !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .print-header img {
+        width: 70px !important;
+        height: 70px !important;
+        filter: grayscale(100%);
+        object-fit: cover;
+    }
+
+    .print-header h1 {
+        font-size: 1.8rem !important;
+        line-height: 1 !important;
+        margin-bottom: 4px !important;
+    }
+
+    .print-header p {
+        font-size: 0.8rem !important;
+    }
+
+    .print-full-width {
+        width: auto !important;
+        max-width: none !important;
+    }
+
+    /* Reset Layout Containers for Print. the abstract of an academic cover
+       runs the width of the paper too
+    */
+    .frame,
+    .academic .abstract {
+        max-width: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Restore Bunker Windows for Print BUT avoid double borders on main container */
+    .bunker-window {
+        border: 2px solid black !important;
+        box-shadow: 2px 2px 0px 0px black !important;
+        margin-bottom: 0 !important;
+        padding: 1rem !important;
+        background: white !important;
+        box-sizing: border-box !important;
+    }
+
+    .post {
+        margin-bottom: 0 !important;
+        border-left: 3px solid black !important;
+    }
+
+    .print-no-border {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    .prev-popup {
+        display: none !important;
+    }
+
+    /* Homepage Print Overrides: Show UI elements when printing the home dashboard */
+    .page-home .btn-88x31 {
+        display: inline-flex !important;
+    }
+    .page-home .marquee {
+        display: block !important;
+    }
+}
+
+/* Screen Only Utility */
+@media screen {
+    .print-only {
+        display: none !important;
+    }
+}

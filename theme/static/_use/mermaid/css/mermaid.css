@@ -1,0 +1,14 @@
+.mermaid {
+	display: flex;
+  	align-items: center;
+  	justify-content: center;
+}
+
+/* mermaid rounds and outlines the text on an edge, the theme shades it square.
+   the diagram carries its own style, hence the weight
+*/
+.mermaid .edgeLabel rect {
+	fill: #ccc !important;
+	stroke: none !important;
+	rx: 0;
+}

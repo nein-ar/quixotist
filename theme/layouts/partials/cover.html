@@ -1,0 +1,78 @@
+{{ if .Params.cover }}
+    <div class="cover-bunker-wrapper">
+        <div class="print-cover">
+            <div class="cover-inner {{ if eq .Params.cover_style "sleek" }}sleek{{ else }}academic{{ end }}">
+
+                {{ if eq .Params.cover_style "sleek" }}
+                    <!-- SLEEK STYLE (Modern, Technical) -->
+                    <div class="cover-top">
+                        <div class="doc-id no-print">
+                            {{ .Site.Config.Title }} // DOC_ID: {{ printf "%.8s" .Page.ID | upper }}
+                        </div>
+                        
+                        <h1>{{ .Title }}</h1>
+                        
+                        <div class="rule"></div>
+                        
+                        {{ if .Params.subtitle }}
+                            <p class="cover-subtitle">{{ .Params.subtitle }}</p>
+                        {{ end }}
+
+                        {{ if .Params.abstract }}
+                            <div class="abstract">
+                                <strong>Abstract</strong>
+                                <p>{{ .Params.abstract }}</p>
+                            </div>
+                        {{ end }}
+                    </div>
+
+                    <div class="cover-metadata">
+                        <div>
+                            <p class="field">Author</p>
+                            <p class="value">{{ .Params.author | default .Site.Config.Params.author | default "Unknown" }}</p>
+                        </div>
+                        <div>
+                            <p class="field">Date</p>
+                            <p class="value">{{ .Page.Date.Format "January 2, 2006" }}</p>
+                        </div>
+                        {{ if .Params.version }}
+                            <div>
+                                <p class="field">Version</p>
+                                <p class="value">{{ .Params.version }}</p>
+                            </div>
+                        {{ end }}
+                        {{ if .Params.license }}
+                            <div>
+                                <p class="field">License</p>
+                                <p class="value">{{ .Params.license }}</p>
+                            </div>
+                        {{ end }}
+                    </div>
+
+                {{ else }}
+                    <!-- ACADEMIC STYLE (Default) -->
+                    <div class="cover-top">
+                        <h1>{{ .Title }}</h1>
+                        {{ if .Params.abstract }}
+                            <div class="abstract">
+                                <strong>Abstract</strong>
+                                <p>{{ .Params.abstract }}</p>
+                            </div>
+                        {{ end }}
+                    </div>
+
+                    <div class="cover-metadata">
+                        <div>
+                            <p class="name">{{ .Params.author | default .Site.Config.Params.author }}</p>
+                            <p class="affiliation">{{ .Params.affiliation | default .Site.Config.Title }}</p>
+                        </div>
+                        <div class="stamped">
+                            <p class="value">{{ .Page.Date.Format "2006.01.02" }}</p>
+                            <p class="edition">{{ .Params.license }} // VERSION {{ .Params.version }}</p>
+                        </div>
+                    </div>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+{{ end }}

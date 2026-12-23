@@ -1,5 +1,0 @@
-{{- range list (dict "name" "nein.ar" "url" "https://nein.ar/") (dict "name" "ports" "url" "https://ports.mice.nein.ar/") (dict "name" "man" "url" "https://man.nein.ar/") (dict "name" "go" "url" "https://go.nein.ar/") }}
-{{- if ne .name $.Site.Config.Params.network }}
-<a class="bar-net" href="{{ .url }}">{{ .name }}</a>
-{{- end }}
-{{- end }}

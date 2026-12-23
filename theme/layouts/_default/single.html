@@ -1,0 +1,74 @@
+{{ define "main" }}
+<div class="print-main-container">
+    {{ if .Params.cover }}
+        <section class="print-cover-container print-only">
+            {{ partial "cover.html" . }}
+        </section>
+    {{ end }}
+
+    <header class="masthead print-header">
+        {{ partial "header_content.html" . }}
+    </header>
+
+    <div class="columns">
+        <div class="side no-print">
+            {{ partial "columns.html" (dict "site" .Site "side" "left") }}
+        </div>
+
+        <div class="main print-full-width">
+            <div class="bunker-window print-no-border">
+                <div class="window-title no-print">
+                    {{ $params := .Site.Config.Params }}
+                    {{ $winTitle := $params.window_title | default "" }}
+                    {{ if eq (lower $winTitle) "title" }}
+                        <span>{{ .Title | upper }}</span>
+                    {{ else }}
+                        <span>{{ $winTitle | upper }}</span>
+                    {{ end }}
+
+                    {{ $winStatus := $params.window_status | default "path" }}
+                    {{ if eq (lower $winStatus) "path" }}
+                        <span>~/{{ if contains .Page.RelPath "/" }}{{ index (split .Page.RelPath "/") 0 }}{{ end }}</span>
+                    {{ else }}
+                        <span>{{ $winStatus }}</span>
+                    {{ end }}
+                </div>
+
+                {{ if and .Params.cover (not .Params.cover_print_only) }}
+                    <section class="no-print">
+                        {{ partial "cover.html" . }}
+                        <div class="accent-bar cover-divider no-print"></div>
+                    </section>
+                {{ end }}
+
+                <article class="post">
+                    <h2 class="post-title">{{ .Title }}</h2>
+                    <div class="byline">
+                        <span class="date">{{ .Page.Date.Format "2006-01-02" }}</span>
+                        {{ range .Params.tags }}
+                            <span class="tag">{{ . }}</span>
+                        {{ end }}
+                    </div>
+
+                    <div class="post-body">
+                        {{ if .Params.toc }}
+                            <div class="toc-container">
+                                <p>TABLE_OF_CONTENTS</p>
+                                {{ .Page.TOC }}
+                            </div>
+                        {{ end }}
+
+                        {{ .Content }}
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <div class="side no-print">
+            {{ partial "columns.html" (dict "site" .Site "side" "right") }}
+        </div>
+    </div>
+</div>
+
+{{ partial "footer.html" . }}
+{{ end }}

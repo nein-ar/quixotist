@@ -1,0 +1,77 @@
+{{ define "main" }}
+<div class="print-main-container">
+    <header class="masthead print-header">
+        {{ partial "header_content.html" . }}
+    </header>
+
+    <div class="columns">
+        <div class="side">
+            {{ partial "columns.html" (dict "site" .Site "side" "left") }}
+        </div>
+
+        <div class="main">
+            {{ $params := .Site.Config.Params }}
+            {{ if .Content }}
+            <div class="bunker-window">
+                <div class="window-title">
+                    {{ $winTitle := $params.home_window_title | default ($params.window_title | default "") }}
+                    {{ if eq (lower $winTitle) "title" }}
+                        <span>{{ .Title | upper }}</span>
+                    {{ else }}
+                        <span>{{ $winTitle | upper }}</span>
+                    {{ end }}
+
+                    {{ $winStatus := $params.home_window_status | default ($params.window_status | default "path") }}
+                    {{ if eq (lower $winStatus) "path" }}
+                        <span>{{ .Params.status | default "100% HEALTH" }}</span>
+                    {{ else }}
+                        <span>{{ $winStatus }}</span>
+                    {{ end }}
+                </div>
+                <div class="box">
+                    <div class="heading-bar">
+                        <h1>{{ .Title }}</h1>
+                    </div>
+                    <div class="dateline">
+                        {{ .Page.Date.Format "2006-01-02" }} // {{ .Params.section_name | default "home" }}
+                    </div>
+                    <div class="prose">
+                        {{ .Content }}
+                    </div>
+                </div>
+            </div>
+            {{ end }}
+
+            {{ range .Params.showcase_sections }}
+                {{ with $.Site.GetPage . }}
+                    <div class="bunker-window">
+                        <div class="window-title">
+                            <span>{{ .Title | default .Base | upper }}</span>
+                            <span>LATEST_ENTRIES</span>
+                        </div>
+
+                        {{ if $.Params.previews }}
+                            {{ with .RegularPages }}
+                                <div class="previews">
+                                    {{ range . }}{{ partial "post-preview.html" . }}{{ end }}
+                                </div>
+                            {{ end }}
+                            {{ with .Sections }}{{ partial "directory-listing.html" . }}{{ end }}
+                        {{ else }}
+                            {{ partial "directory-listing.html" .Pages }}
+                        {{ end }}
+                    </div>
+                {{ end }}
+            {{ end }}
+
+            {{ partial "columns.html" (dict "site" .Site "side" "center") }}
+        </div>
+
+        <div class="side">
+            {{ partial "columns.html" (dict "site" .Site "side" "right") }}
+        </div>
+    </div>
+</div>
+
+{{ partial "footer.html" . }}
+{{ end }}

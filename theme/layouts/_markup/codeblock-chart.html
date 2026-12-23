@@ -1,0 +1,10 @@
+{{ $id := printf "chart-js-%d" .Ordinal }}
+<div class="chart" style="width:{{ .Element.Attrs.width | default "100%" }}; max-width:100%; height:{{ .Element.Attrs.height | default "400px" }};">
+  <canvas id="{{ $id }}"></canvas>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var ctx = document.getElementById('{{ $id }}');
+    new Chart(ctx, {{ .Element.Text | safeJS }});
+  });
+</script>

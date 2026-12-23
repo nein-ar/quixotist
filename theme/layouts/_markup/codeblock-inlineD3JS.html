@@ -1,0 +1,4 @@
+{{ .Page.Use "d3js" -}}
+<script id="d3js-inline-{{ .Ordinal }}">
+  {{ .Element.Text | safeJS }}
+</script>

@@ -1,0 +1,5 @@
+{{/* dict "widgets" (a list of params) "site" .Site */}}
+{{ $site := .site }}
+{{ range .widgets }}
+    {{ partial "widget.html" (dict "widget" . "site" $site) }}
+{{ end }}

@@ -1,0 +1,2 @@
+{{/* dict "site" .Site "side" "left" or "right": the widgets of one column */}}
+{{ with .site.Config.Params.widgets }}{{ partial "widgets.html" (dict "widgets" (index . $.side) "site" $.site) }}{{ end }}

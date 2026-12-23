@@ -1,0 +1,4 @@
+<figure>
+  <img src="{{ .Element.Destination | safeURL }}" alt="{{ .Element.Text }}" />
+  {{ with .Element.Attrs.title }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

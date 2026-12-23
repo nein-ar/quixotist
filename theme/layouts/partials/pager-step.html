@@ -1,0 +1,1 @@
+<li class="page-item{{ if not .url }} disabled{{ end }}"><a {{ if .url }}href="{{ .url }}"{{ else }}aria-disabled="true" tabindex="-1"{{ end }} aria-label="{{ .label }}" class="page-link" role="button"><span aria-hidden="true">{{ .sign }}</span></a></li>

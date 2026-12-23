@@ -1,0 +1,83 @@
+{{ $widget := .widget }}
+{{ $site := .site }}
+
+{{ $render := false }}
+{{ if eq $widget.type "menu" }}{{ if $site.Menus.main }}{{ $render = true }}{{ end }}{{ end }}
+{{ if eq $widget.type "status" }}{{ if $widget.rows }}{{ $render = true }}{{ end }}{{ end }}
+{{ if eq $widget.type "hero" }}{{ $render = true }}{{ end }}
+{{ if eq $widget.type "buttons" }}{{ if $widget.items }}{{ $render = true }}{{ end }}{{ end }}
+{{ if eq $widget.type "links" }}{{ if $widget.items }}{{ $render = true }}{{ end }}{{ end }}
+{{ if eq $widget.type "flag" }}{{ if $widget.colors }}{{ $render = true }}{{ end }}{{ end }}
+
+{{ if $render }}
+    {{ if eq $widget.type "flag" }}
+        <div class="flag">
+            {{ $symbol := $widget.symbol }}
+            {{ range $index, $color := $widget.colors }}
+                {{ if eq $index 1 }}
+                    <div class="middle" style="background-color: {{ $color | safeCSS }}">
+                        {{ if $symbol }}<span class="symbol">{{ $symbol }}</span>{{ end }}
+                    </div>
+                {{ else }}
+                    <div style="background-color: {{ $color | safeCSS }}"></div>
+                {{ end }}
+            {{ end }}
+        </div>
+    {{ else }}
+        <div class="bunker-window {{ if eq $widget.type "hero" }}hero{{ end }}" {{ with $widget.title }}id="{{ . | urlize }}"{{ end }}>
+            {{ if $widget.title }}
+                <div class="window-title">
+                    <span>{{ $widget.title }}</span>
+                    {{ if $widget.title_right }}<span>{{ $widget.title_right }}</span>{{ end }}
+                </div>
+            {{ end }}
+
+            {{ if eq $widget.type "menu" }}
+                {{ if $widget.dynamic }}
+                    {{ $home := $site.Home }}
+                    <a href="{{ $home.RelURL }}" class="nav-link">~/{{ $home.Params.section_name | default "home" | lower }}</a>
+                    {{ range $site.Sections }}
+                        <a href="{{ .RelURL }}" class="nav-link">~/{{ .Params.section_name | default (.Title | default .Base) | lower }}</a>
+                    {{ end }}
+                {{ else }}
+                    {{ range $site.Menus.main }}
+                        <a href="{{ .URL }}" class="nav-link">~/{{ .Name | lower }}</a>
+                    {{ end }}
+                {{ end }}
+            {{ end }}
+
+            {{ if eq $widget.type "status" }}
+                <div class="status">
+                    {{ range $widget.rows }}
+                        <p><strong>{{ .key }}:</strong> {{ .value }}</p>
+                    {{ end }}
+                    {{ with $widget.quote }}
+                        <div class="accent-bar quote-bar"></div>
+                        <p class="quote">{{ . | safeHTML }}</p>
+                    {{ end }}
+                </div>
+            {{ end }}
+
+            {{ if eq $widget.type "hero" }}
+                <span class="icon">{{ $widget.icon }}</span>
+                <p class="caption">{{ $widget.text }}</p>
+            {{ end }}
+
+            {{ if eq $widget.type "buttons" }}
+                <div class="buttons">
+                    {{ range $widget.items }}
+                        <a href="{{ .url | default "#" }}" class="btn-88x31 {{ .class }}" {{ with .alt }}title="{{ . }}"{{ end }}>{{ .name }}</a>
+                    {{ end }}
+                </div>
+            {{ end }}
+
+            {{ if eq $widget.type "links" }}
+                <ul class="links">
+                    {{ range $widget.items }}
+                        <li>• <a href="{{ .url }}">{{ .name }}</a> {{ .note }}</li>
+                    {{ end }}
+                </ul>
+            {{ end }}
+        </div>
+    {{ end }}
+{{ end }}

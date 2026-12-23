@@ -1,0 +1,23 @@
+{{ $params := .Site.Config.Params }}
+<div class="bunker-window avatar-box no-print">
+    <img src="{{ $params.avatar | default "/img/favicon.png" }}" alt="avatar" class="avatar">
+</div>
+<div class="masthead-text">
+    <h1 class="site-title">
+        <a href="{{ .Site.Config.BaseURL }}">{{ .Site.Config.Title }}</a>
+    </h1>
+    <p class="subtitle">
+        {{ $params.subtitle }}
+    </p>
+    {{ with $params.header_tags }}
+        <div class="tags">
+            {{ range . }}
+                {{ if eq .style "highlight" }}
+                    <span class="highlight">{{ .text }}</span>
+                {{ else }}
+                    <span>{{ .text }}</span>
+                {{ end }}
+            {{ end }}
+        </div>
+    {{ end }}
+</div>

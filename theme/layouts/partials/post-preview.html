@@ -1,0 +1,10 @@
+<article class="cat-v-post">
+  <h2 class="preview-title">
+    <a href="{{ .Permalink }}">{{ .Title | default .Base }}</a>
+  </h2>
+  <p class="preview-date">
+    {{ if .Date.IsZero }}-----{{ else }}{{ .Date.Format "2006-01-02" }}{{ end }}
+  </p>
+  <p class="preview-text">{{ excerpt .Content }}</p>
+  <a href="{{ .Permalink }}" class="read-more">Read More</a>
+</article>

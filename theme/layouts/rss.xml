@@ -1,0 +1,27 @@
+{{ print "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		{{- $title := .Site.Config.Title }}
+		{{- $name := .Title }}
+		{{- if not .Page.IsHome }}{{ $name = .Title | default .Page.Base }}{{ end }}
+		{{- if and $name (ne $name $title) }}{{ $title = printf "%s on %s" $name $title }}{{ end }}
+		<title>{{ $title | html }}</title>
+		<link>{{ .Page.Permalink | html }}</link>
+		<description>Recent content {{ if not .Page.IsHome }}in {{ .Title | default .Page.Base | html }} {{ end }}on {{ .Site.Config.Title | html }}</description>
+		<language>{{ .Site.Config.LanguageCode }}</language>
+		<atom:link href="{{ .Page.Permalink | html }}index.xml" rel="self" type="application/rss+xml" />
+		{{- $pages := .Page.RegularPages }}
+		{{- if .Page.IsHome }}{{ $pages = .Site.RegularPages }}{{ end }}
+		{{- range $pages }}
+		<item>
+			<title>{{ .Title | html }}</title>
+			<link>{{ .Permalink | html }}</link>
+			{{- if not .Date.IsZero }}
+			<pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+			{{- end }}
+			<guid>{{ .Permalink | html }}</guid>
+			<description>{{ excerpt .Content | print | html }}</description>
+		</item>
+		{{- end }}
+	</channel>
+</rss>

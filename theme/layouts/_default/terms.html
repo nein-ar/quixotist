@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div class="bunker-window terms">
+    <div class="window-title">
+        <span>CONTENT_HOSTING</span>
+        <span>TAXONOMY</span>
+    </div>
+
+    <div class="box">
+        <h2>{{ .Title }}</h2>
+
+        <ul>
+            {{ range .Page.Terms }}
+                <li>
+                    <a href="{{ .Page.RelURL }}">
+                        {{ lower .Name }}
+                    </a>
+                    <span class="count">({{ len .Pages }})</span>
+                </li>
+            {{ end }}
+        </ul>
+    </div>
+</div>
+{{ end }}

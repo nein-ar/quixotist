@@ -1,0 +1,70 @@
+{{ define "main" }}
+<div class="bunker-window gone">
+  <div class="window-title">
+    <span>FATAL_EXCEPTION</span><span>0x00000404</span>
+  </div>
+
+  <div class="gone-body">
+    <div>
+      <h1>404</h1>
+      <p class="what">Segment Not Found</p>
+    </div>
+
+    <div class="terminal">
+      <p>
+        <span class="prompt-user">root@nein-ar:~$</span> wget
+        <span id="cmd-url">{{ .Page.RelURL }}</span>
+      </p>
+
+      <div class="log">
+        <p>
+          --<span class="curr-time">2024-01-01 00:00:00</span>--
+          <span id="log-url">{{ .Page.Permalink }}</span>
+        </p>
+        <p>Resolving host... 127.0.0.1</p>
+        <p>Connecting to 127.0.0.1... connected.</p>
+        <p>
+          HTTP request sent, awaiting response...
+          <span class="fail">404 Not Found</span>
+        </p>
+        <p class="fail">
+          <span class="curr-time">2024-01-01 00:00:00</span> ERROR 404: Not
+          Found.
+        </p>
+      </div>
+
+      <p class="dump">
+        Dump trace:<br />
+        0x00000000 00 00 00 00 00 00 00 00 ........<br />
+        0x00000010 DE AD BE EF FF FF FF FF ....????<br />
+      </p>
+
+      <p class="cursor">> _</p>
+    </div>
+
+    <div class="gone-links">
+      <a href="{{ .Site.Config.BaseURL }}" class="btn-88x31 home">System Reboot</a>
+      <a href="javascript:history.back()" class="btn-88x31 back">Retry</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const path = window.location.pathname;
+    const fullUrl = window.location.href;
+
+    // Update URL texts
+    const cmdEl = document.getElementById("cmd-url");
+    const logEl = document.getElementById("log-url");
+    if (cmdEl) cmdEl.innerText = path;
+    if (logEl) logEl.innerText = fullUrl;
+
+    // Update timestamps
+    const now = new Date().toISOString().replace("T", " ").split(".")[0];
+    document
+      .querySelectorAll(".curr-time")
+      .forEach((el) => (el.innerText = now));
+  });
+</script>
+{{ end }}
