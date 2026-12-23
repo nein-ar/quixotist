@@ -689,11 +689,8 @@ blockquote.quote { background: #f3f4f6; padding: 1rem; font-size: 0.75rem; line-
         max-width: none !important;
     }
 
-    /* Reset Layout Containers for Print. the abstract of an academic cover
-       runs the width of the paper too
-    */
-    .frame,
-    .academic .abstract {
+    /* Reset Layout Containers for Print */
+    .frame {
         max-width: none !important;
         width: 100% !important;
         margin: 0 !important;
